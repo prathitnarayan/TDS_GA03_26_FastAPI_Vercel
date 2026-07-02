@@ -7,15 +7,15 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 app = FastAPI()
 
-ALLOWED_ORIGINS = ["https://dash-s4pou1.example.com"]
+ALLOWED_ORIGIN = "https://dash-s4pou1.example.com"
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
+    allow_origins=[ALLOWED_ORIGIN],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-)   
+)  
 
 class RequestIdMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
